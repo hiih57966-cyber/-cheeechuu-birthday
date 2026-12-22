@@ -307,6 +307,20 @@ opacity:.7
 .keypad{grid-template-columns:repeat(3,58px)}
 .gallery-frame{max-width:100%;aspect-ratio:4/5}
 }
+
+/* FIRST KISS PAGE */
+.first-kiss-page{padding:4px 0 12px}
+.first-kiss-page>h2{margin:10px 0 5px}
+.first-kiss-intro{margin:5px auto 14px;font-size:.92rem;opacity:.8}
+.first-kiss-poster{width:min(100%,280px);margin:0 auto 15px;padding:7px;border-radius:22px;background:linear-gradient(135deg,#fff,#f4d9e7,#e8ddf7);box-shadow:0 12px 28px #79435a25}
+.first-kiss-poster img{display:block;width:100%;height:auto;max-height:315px;object-fit:contain;border-radius:16px}
+.first-kiss-button{padding:13px 25px}
+.first-kiss-letter{max-width:390px;margin:18px auto 4px;padding:20px 18px;border:1px solid #edc8d9;border-radius:20px;background:linear-gradient(145deg,#fffafc,#f8eaf3);box-shadow:0 10px 25px #9a6b8b18;animation:appear .55s ease;text-align:left}
+.first-kiss-letter h2{text-align:center;font-size:1.55rem;margin:12px 0}
+.first-kiss-letter p{font-size:.96rem;line-height:1.75;margin:12px 0}
+.first-kiss-ornament{text-align:center;color:#bd7894;letter-spacing:.08em;font-size:.75rem}
+.first-kiss-signoff{text-align:center;color:#a45b7b;font-style:italic;margin-top:15px}
+
 </style>
 </head>
 
@@ -390,21 +404,21 @@ opacity:.7
 </section>
 
 <!-- PAGE 3 -->
-<section class="step birthday-wish-page">
-<div class="eyebrow">02 · a little magic for your new chapter</div>
-<div class="wish-scene" aria-hidden="true">
-  <span class="wish-moon">☾</span>
-  <span class="wish-star star-one">✦</span><span class="wish-star star-two">✧</span>
-  <span class="wish-star star-three">✦</span><span class="wish-star star-four">✧</span>
-  <span class="wish-cake">🎂</span>
-  <span class="wish-glow"></span>
+<section class="step first-kiss-page">
+<div class="eyebrow">02 · a memory close to my heart</div>
+<h2>Our First Kiss ♡</h2>
+<p class="first-kiss-intro">A little picture for a memory I'll always treasure.</p>
+<div class="first-kiss-poster">
+<img src="data:image/jpeg;base64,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" alt="A dreamy fairytale couple sharing their first kiss">
 </div>
-<div class="wish-kicker">make a little wish...</div>
-<h2>A birthday wish just for you</h2>
-<p class="wish-intro">Take a quiet moment, close your eyes, and wish for something beautiful. The stars are listening. ✨</p>
-<button class="primary wish-button" onclick="blowCandles(this)">Send my wish to the stars ✨</button>
-<p id="wishMessage" class="wish-message" aria-live="polite"></p>
-<div class="wish-footer">May this chapter be your sweetest one yet ♡</div>
+<button class="primary first-kiss-button" type="button" onclick="revealFirstKiss(this)">Open our little memory ♡</button>
+<div id="firstKissLetter" class="first-kiss-letter hidden" aria-live="polite">
+<div class="first-kiss-ornament">✧ ───── ♡ ───── ✧</div>
+<h2>That First Kiss 💗</h2>
+<p>Of all the memories we share, our first kiss will always have its own little place in my heart. The butterflies, the shy smiles, and that one moment that made everything feel magical — I wish I could relive it a thousand times.</p>
+<p>It wasn't about how perfect the moment looked; it was about how special it felt. A tiny moment, but a memory I will keep close forever. Whenever I think of it, I hope I remember the happiness, the warmth, and the beautiful beginning of that memory. ♡</p>
+<div class="first-kiss-signoff">A moment, a memory, a forever favourite. 💋</div>
+</div>
 </section>
 
 <!-- PAGE 4 -->
@@ -593,13 +607,12 @@ function restart(){
 showStep(0);
 }
 
-function blowCandles(btn){
-btn.textContent="Wish sent to the stars! ✨";
-btn.disabled=true;
-btn.style.opacity=".8";
-const message=document.getElementById("wishMessage");
-message.textContent="May this year bring you good health, peaceful days, little adventures, and every happiness your heart is wishing for. ♡";
-message.classList.add("wish-sent");
+function revealFirstKiss(btn){
+const letter=document.getElementById("firstKissLetter");
+letter.classList.toggle("hidden");
+const opened=!letter.classList.contains("hidden");
+btn.textContent=opened?"Close our little memory ♡":"Open our little memory ♡";
+if(opened)letter.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 /* QUIZ */
