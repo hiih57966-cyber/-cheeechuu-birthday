@@ -812,7 +812,7 @@ function changeLovePage(direction){
 if(lovePage===20&&direction===1){lovePage=0;}else{lovePage=Math.max(0,Math.min(20,lovePage+direction));}
 renderLoveNote();
 }
-\nfunction openGift(card){
+function openGift(card){
   const isOpen=card.classList.toggle("open");
   card.setAttribute("aria-expanded",String(isOpen));
 }
