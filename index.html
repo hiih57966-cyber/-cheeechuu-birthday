@@ -263,7 +263,30 @@ font-size:.85rem;
 letter-spacing:.12em;
 opacity:.7
 }
-@media(max-width:480px){
+.love-book-wrap{width:100%;max-width:420px;margin:24px auto 8px;perspective:1200px;min-height:320px;display:grid;place-items:center}
+.love-book-cover{position:relative;width:min(100%,310px);min-height:330px;padding:28px 20px;border:5px double #f5d99e;border-radius:8px 18px 18px 8px;background:radial-gradient(circle at 50% 35%,#9a6688,#593d65 75%);color:#fff4d7;box-shadow:inset 10px 0 16px #39244188,8px 12px 25px #533b5a35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transform:rotate(-1deg);transition:transform .6s,opacity .5s}
+.love-book-cover:before{content:"";position:absolute;inset:10px;border:1px solid #e9c98b88;border-radius:4px 12px 12px 4px;pointer-events:none}
+.love-book-cover:hover{transform:rotate(0) translateY(-4px)}
+.book-cover-sparkle{font-size:1.2rem;color:#f5d99e;letter-spacing:.5em}
+.book-cover-number{font-size:4.5rem;line-height:1;color:#f8dca5;text-shadow:0 3px 10px #2d1b3a}
+.book-cover-title{font-size:2rem;line-height:1.1}
+.book-cover-subtitle{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:#f5d99e}
+.book-cover-flower{font-size:2rem}
+.book-open-hint{font: .65rem Arial,sans-serif;letter-spacing:.2em;margin-top:8px;color:#fff0d2}
+.love-book{position:relative;width:100%;max-width:410px;min-height:330px;padding:10px;border-radius:8px 17px 17px 8px;background:linear-gradient(90deg,#c9a66e,#f4dfb5 5%,#fff8e8 12%,#fff8e8 96%,#d5b77f);box-shadow:7px 12px 28px #684a5c30;animation:bookOpen .75s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center}
+@keyframes bookOpen{from{opacity:0;transform:rotateY(-75deg) scale(.85)}to{opacity:1;transform:rotateY(0) scale(1)}}
+.book-spine{position:absolute;left:12px;top:10px;bottom:10px;width:13px;background:linear-gradient(90deg,#b38a55,#f7e8c6,#d3b47d);box-shadow:2px 0 5px #765b3833}
+.book-page{min-height:310px;margin-left:15px;padding:20px 15px 14px;background:repeating-linear-gradient(0deg,#fffaf0 0,#fffaf0 30px,#f0e5d0 31px);border-left:1px solid #d8c49c;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.page-ornament{font-size:.7rem;letter-spacing:.1em;color:#ae7c89}
+.page-number{font: .7rem Arial,sans-serif;letter-spacing:.16em;color:#a66c7e;margin-top:16px}
+.page-heart{font-size:2rem;color:#c76d8c;margin:12px 0}
+.love-caption{font-size:clamp(1.15rem,4vw,1.45rem);line-height:1.55;max-width:290px;min-height:105px;display:grid;place-items:center;margin:0 auto;color:#674455;animation:noteAppear .35s ease}
+@keyframes noteAppear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page-signoff{font-style:italic;font-size:.78rem;color:#a47783;margin:12px 0 16px}
+.book-page-controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.book-page-controls button{font-size:.82rem;padding:10px 15px;margin:3px}
+@media(prefers-reduced-motion:reduce){.love-book,.love-caption{animation:none}.love-book-cover{transition:none}}
+\n@media(max-width:480px){
 .panel{padding:25px 15px}
 .keypad{grid-template-columns:repeat(3,58px)}
 .gallery-frame{max-width:100%;aspect-ratio:4/5}
@@ -321,25 +344,32 @@ opacity:.7
 
 <!-- PAGE 2 -->
 <section class="step">
-<div class="eyebrow">01 · our little world</div>
-<h2>Little moments, lovely memories</h2>
-<p>Three little gifts, each holding a sweet thought for you. Tap to open. 🎁</p>
-<div class="memory-grid">
-<button class="gift-card" type="button" aria-expanded="false" onclick="openGift(this)">
-<span class="gift-box" aria-hidden="true"></span>
-<span class="gift-label">A little gift for you 🎀</span>
-<span class="gift-reveal">Our favourite little moments 🌸📷</span>
+<div class="eyebrow">01 · a little book for your 21st chapter</div>
+<h2>Chapter 21: 21 Little Love Notes for My Bride ♡</h2>
+<p>Twenty-one little pages for the girl who makes my world feel like a fairytale. Tap the book to open it. 💌</p>
+<div class="love-book-wrap">
+<button class="love-book-cover" id="loveBookCover" type="button" onclick="openLoveBook()">
+<span class="book-cover-sparkle">✦ ✧ ✦</span>
+<span class="book-cover-number">21</span>
+<span class="book-cover-title">Little love<br>notes</span>
+<span class="book-cover-subtitle">written just for you</span>
+<span class="book-cover-flower">🌷</span>
+<span class="book-open-hint">TAP TO OPEN ♡</span>
 </button>
-<button class="gift-card" type="button" aria-expanded="false" onclick="openGift(this)">
-<span class="gift-box" aria-hidden="true"></span>
-<span class="gift-label">Open your surprise ✨</span>
-<span class="gift-reveal">Days worth remembering 🌅🦋</span>
-</button>
-<button class="gift-card" type="button" aria-expanded="false" onclick="openGift(this)">
-<span class="gift-box" aria-hidden="true"></span>
-<span class="gift-label">One more little gift 💗</span>
-<span class="gift-reveal">A smile I never get tired of 💗✨</span>
-</button>
+<div class="love-book hidden" id="loveBook" aria-live="polite">
+<div class="book-spine"></div>
+<div class="book-page">
+<div class="page-ornament">✧ ───── ♡ ───── ✧</div>
+<div class="page-number" id="lovePageNumber">01 / 21</div>
+<div class="page-heart">♡</div>
+<p class="love-caption" id="loveCaption">Your smile makes even an ordinary day feel special.</p>
+<div class="page-signoff">a little note, just for you</div>
+<div class="book-page-controls">
+<button class="secondary" id="lovePrev" type="button" onclick="changeLovePage(-1)" disabled>← Back</button>
+<button class="primary" id="loveNext" type="button" onclick="changeLovePage(1)">Next note ♡</button>
+</div>
+</div>
+</div>
 </div>
 </section>
 
@@ -739,7 +769,50 @@ String(galleryIndex+1).padStart(2,"0")+" / "+
 String(gallerySlides.length).padStart(2,"0");
 }
 
-function openGift(card){
+const loveNotes=[
+"Your smile makes even an ordinary day feel special.",
+"Your kindness is one of the prettiest things about you.",
+"Your laugh is my favourite little melody.",
+"You make simple moments feel like beautiful memories.",
+"Your eyes have a way of making the world go quiet.",
+"Even a small message from you can brighten my day.",
+"I love how you find magic in the little things.",
+"You deserve every gentle and beautiful thing life can offer.",
+"Your presence makes unfamiliar places feel a little like home.",
+"You are more wonderful than you sometimes realise.",
+"I hope you never run out of reasons to smile.",
+"Your dreams deserve big skies and endless chances.",
+"I admire the way you keep going, even on difficult days.",
+"May your heart always feel safe, peaceful, and appreciated.",
+"Every version of you deserves patience and kindness.",
+"You make my favourite memories without even trying.",
+"I hope this new chapter brings you adventures worth remembering.",
+"Never forget to care for yourself as lovingly as you care for others.",
+"If happiness had a colour, today it would look like you.",
+"Twenty-one looks like a fresh chapter full of possibilities.",
+"And my final note: I hope life keeps giving you reasons to feel loved. ♡"
+];
+let lovePage=0;
+function openLoveBook(){
+document.getElementById("loveBookCover").classList.add("hidden");
+document.getElementById("loveBook").classList.remove("hidden");
+renderLoveNote();
+}
+function renderLoveNote(){
+document.getElementById("lovePageNumber").textContent=String(lovePage+1).padStart(2,"0")+" / 21";
+const caption=document.getElementById("loveCaption");
+caption.textContent=loveNotes[lovePage];
+caption.style.animation="none";
+void caption.offsetWidth;
+caption.style.animation="";
+document.getElementById("lovePrev").disabled=lovePage===0;
+document.getElementById("loveNext").textContent=lovePage===20?"Read again ↺":"Next note ♡";
+}
+function changeLovePage(direction){
+if(lovePage===20&&direction===1){lovePage=0;}else{lovePage=Math.max(0,Math.min(20,lovePage+direction));}
+renderLoveNote();
+}
+\nfunction openGift(card){
   const isOpen=card.classList.toggle("open");
   card.setAttribute("aria-expanded",String(isOpen));
 }
