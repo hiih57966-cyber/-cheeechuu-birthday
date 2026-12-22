@@ -1,1 +1,203 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Cheeechuuubabyyyyy ♡</title>
+<style>
+:root{--pink:#f8dce8;--rose:#c75d83;--deep:#713d55;--cream:#fff9f5;--lilac:#eee6fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--deep);background:linear-gradient(145deg,#fff8fb,#f9e3ed 48%,#f1eafa);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100vh;display:grid;place-items:center;padding:24px}
+.panel{width:min(100%,440px);padding:30px 24px;border:1px solid #ffffffc9;border-radius:28px;background:#fffaf2df;box-shadow:0 18px 55px #a45b7b25;text-align:center}
+.bear{font-size:76px;filter:drop-shadow(0 8px 8px #d99bb544);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+h1,h2{font-weight:normal;line-height:1.2}
+h1{font-size:clamp(2rem,7vw,3rem);margin:12px 0}
+h2{font-size:clamp(1.7rem,5vw,2.3rem)}
+p{line-height:1.7}
+.muted{opacity:.75}
+.pin-dots{display:flex;justify-content:center;gap:13px;margin:20px}
+.dot{width:13px;height:13px;border-radius:50%;border:1px solid var(--rose);background:transparent}
+.dot.filled{background:var(--rose)}
+.keypad{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;gap:10px;margin:20px auto}
+.key{height:54px;border:1px solid #e9c3d2;border-radius:17px;background:#fff;color:var(--deep);font-size:1.2rem}
+.key:active,.primary:active{transform:scale(.97)}
+.primary{border:0;border-radius:999px;padding:13px 24px;background:linear-gradient(100deg,#d77b9d,#b85f84);color:white;box-shadow:0 7px 18px #b85f8433}
+.secondary{border:1px solid #dca6bb;border-radius:999px;padding:11px 20px;background:#fff8fb;color:var(--deep)}
+.hidden{display:none!important}
+main{display:none}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:45px 20px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✿";position:absolute;color:#d78aa9aa;font-size:90px}
+.hero:before{top:8%;left:7%;transform:rotate(-20deg)}
+.hero:after{right:8%;bottom:9%;transform:rotate(20deg)}
+.hero-card{max-width:760px;padding:42px 24px;border-radius:32px;background:#fffaf0c9;border:1px solid white;box-shadow:0 20px 70px #a45b7b22}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font: .72rem Arial,sans-serif;color:#a65c7a}
+section.content{max-width:900px;margin:0 auto;padding:65px 20px;text-align:center}
+.section-card{background:#fffaf2d9;border:1px solid white;border-radius:26px;padding:28px;box-shadow:0 12px 35px #a45b7b12}
+.pill{display:inline-block;border-radius:999px;background:#f8e2eb;padding:7px 13px;font: .78rem Arial,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:22px}
+.memory{min-height:190px;padding:14px;background:#fff;border-radius:10px;box-shadow:0 8px 24px #79435a18;transform:rotate(-1deg)}
+.memory:nth-child(even){transform:rotate(1.5deg)}
+.memory-art{height:125px;border-radius:6px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#f9dce8,#eee4fb,#fff0d9)}
+.memory small{display:block;margin-top:10px}
+.cake{font-size:100px;animation:bob 2s infinite}
+.letter{max-width:680px;margin:auto;text-align:left;background:#fffaf2;border-radius:8px;padding:30px;box-shadow:0 10px 35px #79435a18;border:1px solid #f1dce4}
+.question{margin:14px 0;padding:18px;border-radius:18px;background:#fff9fc;border:1px solid #f0d8e2}
+.answer{display:block;width:100%;margin:8px 0;padding:11px;border-radius:12px;border:1px solid #e8c5d3;background:white;color:var(--deep)}
+footer{text-align:center;padding:35px 15px;color:#9a6279}
+#toast{min-height:25px;margin:8px}
+@media(max-width:480px){.panel{padding:25px 15px}.keypad{grid-template-columns:repeat(3,58px)}}
+</style>
+</head>
+<body>
+<div id="lock" class="screen">
+  <div class="panel">
+    <div class="bear">🧸💗</div>
+    <div class="eyebrow">a tiny surprise made just for you</div>
+    <h1>Hey, Cheeechuuubabyyyyy!</h1>
+    <p class="muted">This little world is waiting for you.<br>Enter your secret 4-digit code ♡</p>
+    <div class="pin-dots" id="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="keypad" id="keypad">
+      <button class="key">1</button><button class="key">2</button><button class="key">3</button>
+      <button class="key">4</button><button class="key">5</button><button class="key">6</button>
+      <button class="key">7</button><button class="key">8</button><button class="key">9</button>
+      <button class="key" data-action="clear">⌫</button><button class="key">0</button><button class="key" data-action="reset">↺</button>
+    </div>
+    <div id="toast" class="muted" aria-live="polite"></div>
+    <p class="muted" style="font-size:.8rem">A little key to a little world of love ✨</p>
+  </div>
+</div>
+
+<main id="site">
+  <header class="hero">
+    <div class="hero-card">
+      <div class="bear">🎀🧸🌷</div>
+      <div class="eyebrow">today is all about you</div>
+      <h1>Happy Birthday,<br>Cheeechuuubabyyyyy 💋😘</h1>
+      <p>One little website. A thousand little feelings.<br>And one very special person.</p>
+      <button class="primary" onclick="document.querySelector('#memories').scrollIntoView()">Open your surprise ♡</button>
+    </div>
+  </header>
+
+  <section class="content" id="memories">
+    <span class="pill">01 · our little world</span>
+    <h2>Little moments, lovely memories</h2>
+    <p>Some moments are small, but the happiness they leave is big.</p>
+    <div class="grid">
+      <div class="memory"><div class="memory-art">🌸📷</div><small>Our favourite little moments</small></div>
+      <div class="memory"><div class="memory-art">🌅🦋</div><small>Days worth remembering</small></div>
+      <div class="memory"><div class="memory-art">💗✨</div><small>A smile I never get tired of</small></div>
+    </div>
+    <p class="muted" style="font-size:.85rem">Photo note: replace these three illustrated cards with your own pictures when you're ready.</p>
+  </section>
+
+  <section class="content">
+    <span class="pill">02 · make a wish</span>
+    <div class="section-card">
+      <div class="cake">🎂</div>
+      <h2>A birthday wish just for you</h2>
+      <p>Close your eyes, make a beautiful wish, and tap the button.</p>
+      <button class="primary" onclick="blowCandles(this)">I made a wish ✨</button>
+      <p id="wishMessage" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="content">
+    <span class="pill">03 · a little melody</span>
+    <div class="section-card">
+      <div style="font-size:54px">🎶💿🌷</div>
+      <h2>Our song</h2>
+      <p><em>I Think They Call This Love</em></p>
+      <p class="muted">Tap below to listen. Your browser will open the song search so you can play it from your music service.</p>
+      <a class="primary" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://open.spotify.com/search/I%20Think%20They%20Call%20This%20Love">Play our song ♡</a>
+    </div>
+  </section>
+
+  <section class="content">
+    <span class="pill">04 · a tiny quiz</span>
+    <h2>Just for fun 💌</h2>
+    <div class="section-card">
+      <div class="question"><strong>What makes an ordinary day feel special?</strong>
+        <button class="answer" onclick="quiz(this,'Correct answer: the little moments we remember. 💗')">The little moments</button>
+        <button class="answer" onclick="quiz(this,'Hint: it is the little things that become lovely memories. 🌷')">A fancy calendar</button>
+      </div>
+      <div class="question"><strong>What should you do today?</strong>
+        <button class="answer" onclick="quiz(this,'Yes! Smile lots and enjoy your day. 🎂')">Smile and enjoy your birthday!</button>
+        <button class="answer" onclick="quiz(this,'Nope — today is for celebrating you! 💕')">Do extra homework</button>
+      </div>
+      <p id="quizMessage" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="content">
+    <span class="pill">05 · from my heart</span>
+    <h2>A letter for you</h2>
+    <div class="letter">
+      <p>My dearest Cheeechuuubabyyyyy,</p>
+      <p>Happy Birthday! I may not always find the perfect words, but I hope you know how special you are. Your smile, your little talks, and all the tiny things that make you who you are deserve to be celebrated.</p>
+      <p>I hope this year brings you peaceful days, exciting adventures, kind people, and countless reasons to smile. May you keep growing, dreaming, and becoming everything you wish to be.</p>
+      <p>Whenever you look back at this little page, I hope it reminds you that someone took time to make something just for you.</p>
+      <p>Have the loveliest birthday. You deserve so much happiness. 💗</p>
+      <p style="text-align:right">With lots of love,<br>Your special person ♡</p>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="section-card">
+      <div style="font-size:58px">🌷💞🦋</div>
+      <h2>One last thing...</h2>
+      <p>I hope today feels as lovely and unforgettable as you are.</p>
+      <h2>Happy Birthday, Cheeechuuubabyyyyy! ♡</h2>
+      <button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Replay our little surprise ↺</button>
+    </div>
+  </section>
+  <footer>Made with care, just for you ♡</footer>
+</main>
+
+<script>
+// Change this to the 4-digit code you choose before publishing.
+const SECRET_PIN = "2468";
+let entered = "";
+const dots = [...document.querySelectorAll(".dot")];
+const toast = document.getElementById("toast");
+function updateDots(){dots.forEach((d,i)=>d.classList.toggle("filled",i<entered.length))}
+function pressKey(value){
+  if(value==="clear"){entered=entered.slice(0,-1)}
+  else if(value==="reset"){entered=""}
+  else if(entered.length<4){entered+=value}
+  updateDots();
+  if(entered.length===4){
+    if(entered===SECRET_PIN){
+      toast.textContent="Unlocked with love ♡";
+      document.getElementById("lock").classList.add("hidden");
+      document.getElementById("site").style.display="block";
+      window.scrollTo(0,0);
+    }else{
+      toast.textContent="Not quite! Try your special 4-digit code 💗";
+      entered="";
+      setTimeout(updateDots,350);
+    }
+  }
+}
+document.querySelectorAll(".key").forEach(btn=>btn.addEventListener("click",()=>{
+  const action=btn.dataset.action;
+  pressKey(action||btn.textContent.trim());
+}));
+document.addEventListener("keydown",e=>{
+  if(/^\d$/.test(e.key))pressKey(e.key);
+  if(e.key==="Backspace")pressKey("clear");
+});
+function blowCandles(btn){
+  btn.textContent="Wish sent to the universe! ✨";
+  document.getElementById("wishMessage").textContent="May your sweetest wishes find their way to you. 💗";
+}
+function quiz(btn,message){
+  document.getElementById("quizMessage").textContent=message;
+}
+</script>
+</body>
+</html>
