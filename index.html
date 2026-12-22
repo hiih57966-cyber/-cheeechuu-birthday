@@ -164,6 +164,22 @@ to{opacity:1;transform:translateY(0)}
 .gift-reveal{animation:none}
 }
 .cake{font-size:100px;animation:float 2s infinite}
+.birthday-wish-page{position:relative;isolation:isolate;padding:4px 0 10px}
+.wish-scene{height:190px;max-width:330px;margin:4px auto 2px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 68%,#fff0d5 0,#f7d9e8 34%,#d9c8ed 72%,#7d668e 100%);box-shadow:inset 0 0 35px #fff9,0 10px 25px #9a6b8b20}
+.wish-scene:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 18px #ffffff12,0 0 0 38px #ffffff0b}
+.wish-moon{position:absolute;top:15px;right:25px;font-size:42px;color:#fff5d6;text-shadow:0 0 18px #fff4b8}
+.wish-star{position:absolute;color:#fff8db;text-shadow:0 0 12px #fff;font-size:20px;animation:twinkle 1.8s ease-in-out infinite alternate}
+.star-one{top:28px;left:34px}.star-two{top:72px;left:82px;animation-delay:.5s}.star-three{right:64px;bottom:38px;animation-delay:.9s}.star-four{right:28px;top:70px;animation-delay:1.2s}
+.wish-cake{position:relative;z-index:2;font-size:104px;filter:drop-shadow(0 9px 9px #69415a40);animation:float 2.4s ease-in-out infinite}
+.wish-glow{position:absolute;width:145px;height:35px;bottom:28px;border-radius:50%;background:#fff4d6;filter:blur(18px);opacity:.9}
+@keyframes twinkle{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
+.wish-kicker{font: .68rem Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#aa718b;margin:17px 0 4px}
+.wish-intro{max-width:360px;margin:10px auto 18px}
+.wish-button{padding:14px 25px}
+.wish-message{max-width:370px;margin:16px auto 4px;color:#985575;font-size:1.02rem;line-height:1.65}
+.wish-message.wish-sent{padding:13px 16px;border:1px solid #edc8d9;border-radius:18px;background:linear-gradient(135deg,#fff8fb,#f7eafa);animation:appear .6s ease}
+.wish-footer{font-size:.75rem;letter-spacing:.04em;color:#a77a8d;margin-top:16px}
+@media(prefers-reduced-motion:reduce){.wish-cake,.wish-star{animation:none}}
 .letter{
 max-width:680px;margin:18px auto;text-align:left;
 background:#fffaf2;border-radius:12px;padding:22px;
@@ -374,13 +390,21 @@ opacity:.7
 </section>
 
 <!-- PAGE 3 -->
-<section class="step">
-<div class="eyebrow">02 · make a wish</div>
-<div class="cake">🎂</div>
+<section class="step birthday-wish-page">
+<div class="eyebrow">02 · a little magic for your new chapter</div>
+<div class="wish-scene" aria-hidden="true">
+  <span class="wish-moon">☾</span>
+  <span class="wish-star star-one">✦</span><span class="wish-star star-two">✧</span>
+  <span class="wish-star star-three">✦</span><span class="wish-star star-four">✧</span>
+  <span class="wish-cake">🎂</span>
+  <span class="wish-glow"></span>
+</div>
+<div class="wish-kicker">make a little wish...</div>
 <h2>A birthday wish just for you</h2>
-<p>Close your eyes, make a beautiful wish, and tap the button.</p>
-<button class="primary" onclick="blowCandles(this)">I made a wish ✨</button>
-<p id="wishMessage" aria-live="polite"></p>
+<p class="wish-intro">Take a quiet moment, close your eyes, and wish for something beautiful. The stars are listening. ✨</p>
+<button class="primary wish-button" onclick="blowCandles(this)">Send my wish to the stars ✨</button>
+<p id="wishMessage" class="wish-message" aria-live="polite"></p>
+<div class="wish-footer">May this chapter be your sweetest one yet ♡</div>
 </section>
 
 <!-- PAGE 4 -->
@@ -570,9 +594,12 @@ showStep(0);
 }
 
 function blowCandles(btn){
-btn.textContent="Wish sent to the universe! ✨";
-document.getElementById("wishMessage").textContent=
-"May your sweetest wishes find their way to you. 💗";
+btn.textContent="Wish sent to the stars! ✨";
+btn.disabled=true;
+btn.style.opacity=".8";
+const message=document.getElementById("wishMessage");
+message.textContent="May this year bring you good health, peaceful days, little adventures, and every happiness your heart is wishing for. ♡";
+message.classList.add("wish-sent");
 }
 
 /* QUIZ */
