@@ -176,12 +176,22 @@ opacity:1;
 transform:translateX(0);
 pointer-events:auto
 }
-.gallery-slide img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block
+.gallery-art{
+width:100%;height:100%;display:grid;place-items:center;
+position:relative;overflow:hidden;
+font-size:clamp(4rem,18vw,7rem);
+background:linear-gradient(145deg,#f9dce8,#eee4fb,#fff0d9)
 }
+.gallery-art::before,.gallery-art::after{
+content:"";position:absolute;border-radius:50%;filter:blur(1px);opacity:.65
+}
+.gallery-art::before{width:180px;height:180px;top:-45px;right:-35px;background:#fff8d9}
+.gallery-art::after{width:140px;height:140px;bottom:-45px;left:-25px;background:#f5bfd5}
+.gallery-art span{position:relative;z-index:1;filter:drop-shadow(0 8px 12px #8b557033)}
+.gallery-slide:nth-child(2) .gallery-art{background:linear-gradient(145deg,#fce6dc,#f7d6e5,#e9e0fa)}
+.gallery-slide:nth-child(3) .gallery-art{background:linear-gradient(145deg,#e9e3fb,#f8ddec,#fff0d9)}
+.gallery-slide:nth-child(4) .gallery-art{background:linear-gradient(145deg,#dfe7fb,#e9ddf7,#f9dce8)}
+.gallery-slide:nth-child(5) .gallery-art{background:linear-gradient(145deg,#f9e4c9,#f7dce8,#e8e1fb)}
 .gallery-caption{
 min-height:90px;
 padding:12px 8px
@@ -335,23 +345,23 @@ Play our song ♡
 <div class="gallery-frame">
 
 <div class="gallery-slide active">
-<img src="images/photo1.webp" alt="Our first fairytale memory">
+<div class="gallery-art"><span>🌸🦋</span></div>
 </div>
 
 <div class="gallery-slide">
-<img src="images/photo2.webp" alt="A lovely moment together">
+<div class="gallery-art"><span>🏰💗</span></div>
 </div>
 
 <div class="gallery-slide">
-<img src="images/photo3.webp" alt="A sweet couple memory">
+<div class="gallery-art"><span>👑✨</span></div>
 </div>
 
 <div class="gallery-slide">
-<img src="images/photo4.webp" alt="A magical moonlit memory">
+<div class="gallery-art"><span>🌙🌷</span></div>
 </div>
 
 <div class="gallery-slide">
-<img src="images/photo5.webp" alt="A beautiful Rapunzel fairytale memory">
+<div class="gallery-art"><span>🕯️💞</span></div>
 </div>
 
 </div>
