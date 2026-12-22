@@ -48,7 +48,23 @@ p{line-height:1.7}
 .answer{display:block;width:100%;margin:8px 0;padding:11px;border-radius:12px;border:1px solid #e8c5d3;background:white;color:var(--deep)}
 #toast{min-height:25px;margin:8px}
 .nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px}
-@media(max-width:480px){.panel{padding:25px 15px}.keypad{grid-template-columns:repeat(3,58px)}}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0;text-align:left}
+.gallery-card{margin:0;padding:9px;background:#fff;border-radius:14px;box-shadow:0 8px 24px #79435a18;overflow:hidden}
+.gallery-art{height:125px;border-radius:10px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#f9dce8,#eee4fb,#fff0d9)}
+.art-2,.art-8{background:linear-gradient(135deg,#e5f0d9,#fff0d9,#f9dce8)}
+.art-3,.art-10{background:linear-gradient(135deg,#f9dce8,#f7e8ef,#eee4fb)}
+.art-4,.art-7{background:linear-gradient(135deg,#fff0d9,#f9dce8,#e5eafa)}
+.art-5,.art-9{background:linear-gradient(135deg,#d9d9f5,#f9dce8,#fff0d9)}
+.gallery-card figcaption{padding:9px 3px 3px}
+.gallery-card strong,.gallery-card small{display:block}
+.gallery-card small{margin-top:5px;line-height:1.45;opacity:.78}
+.gallery-note{font-size:.8rem}
+.quiz-count{font-size:.85rem;opacity:.7;margin:10px}
+.answer.correct{background:#e8f5e9;border-color:#83b88a}
+.answer.incorrect{background:#fff0f0;border-color:#d99}
+.answer:disabled{cursor:default;opacity:1}
+@media(max-width:480px){.panel{padding:25px 15px}.keypad{grid-template-columns:repeat(3,58px)}.gallery-art{height:105px;font-size:40px}}
 </style>
 </head>
 <body>
@@ -112,21 +128,35 @@ p{line-height:1.7}
     </section>
 
     <section class="step">
-      <div class="eyebrow">04 · a tiny quiz</div>
-      <h2>Just for fun 💌</h2>
-      <div class="question"><strong>What makes an ordinary day feel special?</strong>
-        <button class="answer" onclick="quiz('The little moments we remember. 💗')">The little moments</button>
-        <button class="answer" onclick="quiz('Hint: it is the little things that become lovely memories. 🌷')">A fancy calendar</button>
-      </div>
-      <div class="question"><strong>What should you do today?</strong>
-        <button class="answer" onclick="quiz('Yes! Smile lots and enjoy your day. 🎂')">Smile and enjoy your birthday!</button>
-        <button class="answer" onclick="quiz('Nope — today is for celebrating you! 💕')">Do extra homework</button>
-      </div>
+      <div class="eyebrow">04 · our little quiz</div>
+      <h2>How well do you remember us? 💌</h2>
+      <p>Six little questions from our story. Choose your answer and see how many you get right. 🌷</p>
+      <div id="quizContainer"></div>
       <p id="quizMessage" aria-live="polite"></p>
+      <button class="secondary" id="quizRestart" onclick="startQuiz()">Try the quiz again ↺</button>
     </section>
 
     <section class="step">
-      <div class="eyebrow">05 · from my heart</div>
+      <div class="eyebrow">05 · our fairytale gallery</div>
+      <h2>Little moments, fairytale feelings ✨</h2>
+      <p>Like a storybook, every lovely moment deserves its own page. 🌷</p>
+      <div class="gallery-grid">
+        <figure class="gallery-card"><div class="gallery-art art-1">🌸🦋</div><figcaption><strong>A little hello</strong><small>Every lovely story begins somewhere.</small></figcaption></figure>
+        <figure class="gallery-card"><div class="gallery-art art-2">🤝🌼</div><figcaption><strong>Hand in hand</strong><small>Side by side, wherever the path goes.</small></figcaption></figure>
+        <figure class="gallery-card"><div class="gallery-art art-3">🫂💗</div><figcaption><strong>A warm hug</strong><small>Some moments feel like home.</small></figcaption></figure>
+        <figure class="gallery-card"><div class="gallery-art art-4">💃🕺</div><figcaption><strong>Our little dance</strong><small>Making ordinary moments magical.</small></figcaption></figure>
+        <figure class="gallery-card"><div class="gallery-art art-5">🏮✨</div><figcaption><strong>Lantern wishes</strong><small>A sky full of tiny hopes and dreams.</small></figcaption></figure>
+        <figure class="gallery-card"><div class="gallery-art art-6">🌅🌷</div><figcaption><strong>Golden-hour memories</strong><small>The prettiest moments glow softly.</small></figcaption></figure>
+        <figure class="gallery-card"><div class="gallery-art art-7">🎨🌻</div><figcaption><strong>Colourful days</strong><small>You make every day brighter.</small></figcaption></figure>
+        <figure class="gallery-card"><div class="gallery-art art-8">🌳🦋</div><figcaption><strong>Little adventures</strong><small>There is magic in exploring together.</small></figcaption></figure>
+        <figure class="gallery-card"><div class="gallery-art art-9">🌙💫</div><figcaption><strong>Under the stars</strong><small>Dreaming beneath a beautiful sky.</small></figcaption></figure>
+        <figure class="gallery-card"><div class="gallery-art art-10">💐💞</div><figcaption><strong>Always a fairytale</strong><small>One story, a thousand sweet memories.</small></figcaption></figure>
+      </div>
+      <p class="muted gallery-note">These are decorative placeholders for now. You can replace each artwork with your chosen Rapunzel-and-Flynn pictures later.</p>
+    </section>
+
+    <section class="step">
+      <div class="eyebrow">06 · from my heart</div>
       <h2>A letter for you</h2>
       <div class="letter">
         <p>My dearest Cheeechuuubabyyyyy,</p>
@@ -206,6 +236,58 @@ function blowCandles(btn){
 }
 function quiz(message){document.getElementById("quizMessage").textContent=message}
 
+const quizQuestions = [
+  {question:"What is my nickname?",options:["cheeechuuubabyyyyyluuuuuuu 💋💓🫂","Chinnuuuu 💗","Bangarammmm 🥹","Bujjiiii 😘"],correct:"A"},
+  {question:"Where did we first meet?",options:["Beach 🌊","Budha Park 🏞️","Shopping Mall 🛍️","College Campus 🎓"],correct:"B"},
+  {question:"What was our first conversation about?",options:["About studies 📚","About movies 🎬","About us 👉🏻👈🏻","About friends 🫂"],correct:"C"},
+  {question:"What is your favourite memory with me?",options:["Our first meeting 🥹","Our long conversations 💬","Our funny moments 😂","Everything ❤️"],correct:"D"},
+  {question:"Which song reminds us of each other?",options:["Inthandham 🎶","Endhayya Saami 😘💋","Samajavaragamana 💕","Oh Sita Hey Rama 🌹"],correct:"B"},
+  {question:"Where do we want to go together?",options:["Switzerland 🏔️","Paris 🗼","Netherland (Tulips garden) 🌷👀","Maldives 🏝️"],correct:"C"}
+];
+let quizIndex=0;
+let quizScore=0;
+let quizLocked=false;
+function renderQuiz(){
+  const container=document.getElementById("quizContainer");
+  if(quizIndex>=quizQuestions.length){
+    container.innerHTML=`<div class="question"><h2>Quiz completed! 🎉</h2><p>You got <strong>${quizScore} out of 6</strong> correct.</p><p>${quizScore===6?"Perfect! You remember every little detail. 🥹💗":"Every answer is a little memory. Thanks for playing! 🌷"}</p></div>`;
+    document.getElementById("quizMessage").textContent="Our little story is the sweetest part. 💞";
+    return;
+  }
+  const q=quizQuestions[quizIndex];
+  container.innerHTML=`<div class="quiz-count">Question ${quizIndex+1} of ${quizQuestions.length}</div><div class="question"><strong>${q.question}</strong>${q.options.map((option,i)=>`<button class="answer" data-choice="${"ABCD"[i]}">${"ABCD"[i]}. ${option}</button>`).join("")}<p id="oneQuizFeedback" aria-live="polite"></p></div>`;
+  container.querySelectorAll(".answer").forEach(button=>button.addEventListener("click",()=>{
+    if(quizLocked)return;
+    quizLocked=true;
+    const chosen=button.dataset.choice;
+    const correct=q.correct;
+    container.querySelectorAll(".answer").forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.choice===correct)b.classList.add("correct");
+      else if(b===button)b.classList.add("incorrect");
+    });
+    if(chosen===correct){
+      quizScore++;
+      document.getElementById("oneQuizFeedback").textContent="Correct! You remembered it. 🥹💗";
+    }else{
+      document.getElementById("oneQuizFeedback").textContent=`The correct answer is ${correct}. Keep going! 🌷`;
+    }
+    const next=document.createElement("button");
+    next.className="primary";
+    next.textContent=quizIndex===quizQuestions.length-1?"See my result ♡":"Next question ♡";
+    next.addEventListener("click",()=>{quizIndex++;quizLocked=false;renderQuiz()});
+    container.appendChild(next);
+  }));
+}
+function startQuiz(){
+  quizIndex=0;
+  quizScore=0;
+  quizLocked=false;
+  document.getElementById("quizMessage").textContent="";
+  renderQuiz();
+}
+
+
 function makeHeart(){
   const heart=document.createElement("span");
   heart.className="floating-heart";
@@ -217,6 +299,7 @@ function makeHeart(){
   setTimeout(()=>heart.remove(),12500);
 }
 setInterval(makeHeart,650);
+startQuiz();
 </script>
 </body>
 </html>
