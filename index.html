@@ -114,18 +114,55 @@ to{opacity:1;transform:translateY(0)}
 }
 .memory-grid{
 display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-gap:12px;margin:20px 0
+gap:14px;margin:22px 0
 }
-.memory{
-padding:12px;background:white;border-radius:12px;
-box-shadow:0 8px 24px #79435a18
+.gift-card{
+appearance:none;width:100%;min-height:190px;padding:14px 10px;
+border:1px solid #f1d5e2;border-radius:18px;
+background:linear-gradient(150deg,#fffafd,#fce8f0 55%,#eee6fb);
+color:var(--deep);box-shadow:0 9px 24px #79435a18;
+cursor:pointer;display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:10px;
+transition:transform .25s ease,box-shadow .25s ease;
 }
-.memory-art{
-height:105px;border-radius:8px;display:grid;
-place-items:center;font-size:42px;
-background:linear-gradient(135deg,#f9dce8,#eee4fb,#fff0d9)
+.gift-card:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 15px 28px #c77d9b30}
+.gift-box{
+position:relative;width:82px;height:65px;margin-top:13px;
+border-radius:7px 7px 11px 11px;
+background:linear-gradient(90deg,#d77b9d 0 42%,#f5c4d6 42% 58%,#d77b9d 58%);
+box-shadow:0 8px 12px #79435a25;
+transition:transform .45s ease;
 }
-.memory small{display:block;margin-top:8px}
+.gift-box:before{
+content:"";position:absolute;left:-6px;top:-12px;width:94px;height:16px;
+border-radius:6px;background:linear-gradient(90deg,#c7658b 0 43%,#ffe0eb 43% 57%,#c7658b 57%);
+transition:transform .45s ease,top .45s ease;
+}
+.gift-box:after{
+content:"🎀";position:absolute;left:27px;top:-35px;font-size:29px;
+filter:drop-shadow(0 2px 2px #79435a22);
+}
+.gift-card:nth-child(2) .gift-box{background:linear-gradient(90deg,#9c8bc9 0 42%,#e5dcfa 42% 58%,#9c8bc9 58%)}
+.gift-card:nth-child(2) .gift-box:before{background:linear-gradient(90deg,#8d7abb 0 43%,#fff 43% 57%,#8d7abb 57%)}
+.gift-card:nth-child(3) .gift-box{background:linear-gradient(90deg,#d9a45e 0 42%,#ffebbd 42% 58%,#d9a45e 58%)}
+.gift-card:nth-child(3) .gift-box:before{background:linear-gradient(90deg,#c88c45 0 43%,#fff2d4 43% 57%,#c88c45 57%)}
+.gift-label{font-size:.86rem;font-weight:600}
+.gift-reveal{
+display:none;font-size:.82rem;line-height:1.4;
+padding:9px 6px 2px;animation:giftAppear .45s ease both;
+}
+.gift-card.open .gift-box{transform:translateY(8px) scale(.94)}
+.gift-card.open .gift-box:before{top:-28px;transform:rotate(-13deg) translateX(8px)}
+.gift-card.open .gift-reveal{display:block}
+.gift-card.open .gift-label{display:none}
+@keyframes giftAppear{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+.gift-card,.gift-box,.gift-box:before{transition:none}
+.gift-reveal{animation:none}
+}
 .cake{font-size:100px;animation:float 2s infinite}
 .letter{
 max-width:680px;margin:18px auto;text-align:left;
@@ -286,20 +323,23 @@ opacity:.7
 <section class="step">
 <div class="eyebrow">01 · our little world</div>
 <h2>Little moments, lovely memories</h2>
-<p>Some moments are small, but the happiness they leave is big.</p>
+<p>Three little gifts, each holding a sweet thought for you. Tap to open. 🎁</p>
 <div class="memory-grid">
-<div class="memory">
-<div class="memory-art">🌸📷</div>
-<small>Our favourite little moments</small>
-</div>
-<div class="memory">
-<div class="memory-art">🌅🦋</div>
-<small>Days worth remembering</small>
-</div>
-<div class="memory">
-<div class="memory-art">💗✨</div>
-<small>A smile I never get tired of</small>
-</div>
+<button class="gift-card" type="button" aria-expanded="false" onclick="openGift(this)">
+<span class="gift-box" aria-hidden="true"></span>
+<span class="gift-label">A little gift for you 🎀</span>
+<span class="gift-reveal">Our favourite little moments 🌸📷</span>
+</button>
+<button class="gift-card" type="button" aria-expanded="false" onclick="openGift(this)">
+<span class="gift-box" aria-hidden="true"></span>
+<span class="gift-label">Open your surprise ✨</span>
+<span class="gift-reveal">Days worth remembering 🌅🦋</span>
+</button>
+<button class="gift-card" type="button" aria-expanded="false" onclick="openGift(this)">
+<span class="gift-box" aria-hidden="true"></span>
+<span class="gift-label">One more little gift 💗</span>
+<span class="gift-reveal">A smile I never get tired of 💗✨</span>
+</button>
 </div>
 </section>
 
@@ -697,6 +737,11 @@ galleryCaptions[galleryIndex].text;
 document.getElementById("galleryCounter").textContent=
 String(galleryIndex+1).padStart(2,"0")+" / "+
 String(gallerySlides.length).padStart(2,"0");
+}
+
+function openGift(card){
+  const isOpen=card.classList.toggle("open");
+  card.setAttribute("aria-expanded",String(isOpen));
 }
 
 /* FLOATING HEARTS */
