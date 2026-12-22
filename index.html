@@ -319,19 +319,17 @@ opacity:.7
 <div style="font-size:58px">🎶💿💗</div>
 <h2>Our song</h2>
 <p><em>I Think They Call This Love</em> 💗</p>
-<p class="muted">The full song, right here for you. Press play. 🌷</p>
-<div style="width:100%;max-width:440px;margin:18px auto;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #79435a25;aspect-ratio:16/9;background:#f3dce7">
+<p class="muted">A little song, with a little piece of our story. Press play. 🌷</p>
+<div style="width:100%;max-width:440px;margin:18px auto;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #79435a25;background:#f3dce7">
 <iframe
-id="ourSongPlayer"
-src="https://www.youtube-nocookie.com/embed/e1mOmdykmwI?enablejsapi=1&loop=1&playlist=e1mOmdykmwI&playsinline=1"
-title="I Think They Call This Love - Official Music Video by Elliot James Reay"
-style="width:100%;height:100%;border:0;display:block"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-referrerpolicy="strict-origin-when-cross-origin"
-allowfullscreen>
+src="https://open.spotify.com/embed/track/4oHQ8n9OKQ3599e8noCrDX?utm_source=generator"
+title="I Think They Call This Love - Elliot James Reay"
+style="width:100%;height:152px;border:0;display:block"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
 </iframe>
 </div>
-<p class="muted" style="font-size:.8rem">Official full music video · repeats for 40 minutes, then stops automatically. 💗</p>
+<p class="muted" style="font-size:.8rem">Elliot James Reay · 3:13 · Spotify player 💗</p>
 </section>
 
 <!-- PAGE 5 -->
@@ -700,40 +698,6 @@ document.getElementById("galleryCounter").textContent=
 String(galleryIndex+1).padStart(2,"0")+" / "+
 String(gallerySlides.length).padStart(2,"0");
 }
-
-/* 40-MINUTE SONG LOOP */
-let ourSongPlayer;
-let songRemainingMs=40*60*1000;
-let songStartedAt=null;
-let songTimer=null;
-
-function onYouTubeIframeAPIReady(){
-  ourSongPlayer=new YT.Player("ourSongPlayer",{
-    events:{
-      onStateChange:function(event){
-        if(event.data===YT.PlayerState.PLAYING && songTimer===null){
-          songStartedAt=Date.now();
-          songTimer=setTimeout(function(){
-            ourSongPlayer.pauseVideo();
-            songRemainingMs=0;
-            songTimer=null;
-          },songRemainingMs);
-        }else if(event.data===YT.PlayerState.PAUSED && songTimer!==null){
-          clearTimeout(songTimer);
-          songTimer=null;
-          songRemainingMs=Math.max(0,songRemainingMs-(Date.now()-songStartedAt));
-          songStartedAt=null;
-        }
-      }
-    }
-  });
-}
-
-(function loadYouTubeIframeAPI(){
-  const apiScript=document.createElement("script");
-  apiScript.src="https://www.youtube.com/iframe_api";
-  document.head.appendChild(apiScript);
-})();
 
 /* FLOATING HEARTS */
 function makeHeart(){
